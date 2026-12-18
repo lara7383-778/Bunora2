@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUNORA | بنورا</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-size:27px;font-weight:bold;color:#d6ad60;letter-spacing:3px}
+header a{color:#fff;text-decoration:none}
+.hero{min-height:480px;display:flex;align-items:center;padding:60px 8%;background:linear-gradient(90deg,#0009,#000b),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400') center/cover}
+.hero h1{font-size:55px;color:#e5bd70;margin-bottom:15px}
+.hero p{font-size:19px;line-height:1.8;max-width:500px}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#d6ad60;color:#111;text-decoration:none;border-radius:5px;font-weight:bold}
+section{padding:55px 7%}
+h2{text-align:center;color:#e2b968;font-size:30px;margin-bottom:30px}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.categories button{background:#222;color:#fff;border:1px solid #555;padding:11px 22px;border-radius:25px;cursor:pointer}
+.categories button.active{background:#d6ad60;color:#111}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.item{background:#1c1c1c;border:1px solid #333;border-radius:12px;overflow:hidden}
+.item img{width:100%;height:180px;object-fit:cover}
+.item-info{padding:17px}
+.item h3{margin-bottom:9px;color:#e5bd70}
+.item p{color:#bbb;font-size:14px;line-height:1.7}
+.price{margin-top:12px;font-weight:bold}
+.item button{width:100%;margin-top:13px;padding:12px;background:#d6ad60;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.cart{background:#1b1b1b;border:1px solid #444;border-radius:12px;padding:22px;max-width:650px;margin:30px auto}
+.cart h3{color:#e5bd70;margin-bottom:15px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #444;gap:10px}
+.cart-row button{padding:5px 10px;background:#333;color:white;border:0;border-radius:4px}
+.total{font-size:20px;margin-top:20px;color:#e5bd70}
+.order{display:block;text-align:center;background:#218c50;color:white;text-decoration:none;padding:15px;border-radius:6px;margin-top:20px}
+footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BUNORA</div>
+<a href="#menu">قائمة الطعام</a>
+</header>
+
+<div class="hero">
+<div>
+<h1>BUNORA</h1>
+<p>مو مجرد برغر... تجربة مذاق تستحق التجربة. نكهة مميزة ومكونات مختارة بعناية.</p>
+<a class="btn" href="#menu">اكتشف قائمتنا</a>
+</div>
+</div>
+
+<section id="menu">
+<h2>قائمة الطعام</h2>
+<div class="categories">
+<button class="active" onclick="filterMenu('all',this)">الكل</button>
+<button onclick="filterMenu('burger',this)">برغر</button>
+<button onclick="filterMenu('side',this)">مقبلات</button>
+<button onclick="filterMenu('drink',this)">مشروبات</button>
+</div>
+
+<div class="menu">
+<div class="item" data-type="burger">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="برغر كلاسيك">
+<div class="item-info">
+<h3>Classic Burger</h3>
+<p>برغر لحم مع الجبن والخضروات الطازجة.</p>
+<div class="price">25 ريال</div>
+<button onclick="addItem('كلاسيك برغر',25)">أضف للسلة</button>
+</div></div>
+
+<div class="item" data-type="burger">
+<img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="برغر دبل">
+<div class="item-info">
+<h3>Double Burger</h3>
+<p>قطعتان من اللحم مع الجبن والصوص الخاص.</p>
+<div class="price">32 ريال</div>
+<button onclick="addItem('دبل برغر',32)">أضف للسلة</button>
+</div></div>
+
+<div class="item" data-type="side">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="بطاطس">
+<div class="item-info">
+<h3>French Fries</h3>
+<p>بطاطس ذهبية مقرمشة.</p>
+<div class="price">10 ريال</div>
+<button onclick="addItem('بطاطس',10)">أضف للسلة</button>
+</div></div>
+
+<div class="item" data-type="side">
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="ساندويتش">
+<div class="item-info">
+<h3>Cheese Sandwich</h3>
+<p>ساندويتش جبن بطعم لذيذ.</p>
+<div class="price">15 ريال</div>
+<button onclick="addItem('ساندويتش جبن',15)">أضف للسلة</button>
+</div></div>
+
+<div class="item" data-type="drink">
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600" alt="مشروب بارد">
+<div class="item-info">
+<h3>Cold Drink</h3>
+<p>مشروب بارد ومنعش.</p>
+<div class="price">7 ريال</div>
+<button onclick="addItem('مشروب بارد',7)">أضف للسلة</button>
+</div></div>
+
+<div class="item" data-type="drink">
+<img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600" alt="قهوة">
+<div class="item-info">
+<h3>Iced Coffee</h3>
+<p>قهوة مثلجة لعشاق القهوة.</p>
+<div class="price">12 ريال</div>
+<button onclick="addItem('قهوة مثلجة',12)">أضف للسلة</button>
+</div></div>
+</div>
+</section>
+
+<section>
+<h2>سلة الطلبات</h2>
+<div class="cart">
+<h3>طلبك من BUNORA</h3>
+<div id="cartItems">السلة فارغة حاليًا.</div>
+<div class="total" id="total">الإجمالي: 0 ريال</div>
+<a class="order" href="#" onclick="sendOrder(event)">إرسال الطلب عبر واتساب</a>
+</div>
+</section>
+
+<footer>
+<p>BUNORA | بنورا</p>
+<p>صُنع بحب لعشاق البرغر © 2026</p>
+</footer>
+
+<script>
+let cart=[];
+
+function addItem(name,price){
+let found=cart.find(x=>x.name===name);
+if(found){found.qty++}
+else{cart.push({name,price,qty:1})}
+renderCart();
+}
+
+function changeQty(index,amount){
+cart[index].qty+=amount;
+if(cart[index].qty<=0)cart.splice(index,1);
+renderCart();
+}
+
+function renderCart(){
+let box=document.getElementById('cartItems');
+let total=0;
+if(cart.length===0){
+box.innerHTML='السلة فارغة حاليًا.';
+}else{
+box.innerHTML=cart.map((x,i)=>{
+total+=x.price*x.qty;
+return `<div class="cart-row">
+<span>${x.name} × ${x.qty}</span>
+<span>${x.price*x.qty} ريال</span>
+<span>
+<button onclick="changeQty(${i},-1)">−</button>
+<button onclick="changeQty(${i},1)">+</button>
+</span>
+</div>`;
+}).join('');
+}
+document.getElementById('total').textContent='الإجمالي: '+total+' ريال';
+}
+
+function filterMenu(type,button){
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.querySelectorAll('.item').forEach(item=>{
+item.style.display=(type==='all'||item.dataset.type===type)?'block':'none';
+});
+}
+
+function sendOrder(event){
+event.preventDefault();
+if(cart.length===0){alert('أضيفي منتجات للسلة أولاً');return;}
+let message='مرحباً، أرغب بطلب من BUNORA:%0A';
+let total=0;
+cart.forEach(x=>{
+message+=`%0A${x.name} - العدد: ${x.qty}`;
+total+=x.price*x.qty;
+});
+message+=`%0Aالإجمالي: ${total} ريال`;
+let phone='966500000000';
+window.open('https://wa.me/'+phone+'?text='+message,'_blank');
+}
+</script>
+</body>
+</html>
